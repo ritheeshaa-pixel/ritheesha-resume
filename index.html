@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AKUMALLA RITHEESHA — Resume</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --nav-width: 240px;
+      font-family: Inter, "IBM Plex Sans", system-ui;
+    }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: linear-gradient(
+        180deg,
+        #cce7ff 0%,
+        #a3d2ff 25%,
+        #7489c2f5 60%,
+        #1a8185e3 100%
+      );
+      background-attachment: fixed;
+      overflow-y: auto;
+      color: #222;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 12px;
+      padding: 10px 18px;
+      padding-bottom: 50px; /* space for footer */
+    }
+
+    header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .header-box {
+      max-width: 1200px;
+      width: 100%;
+      text-align: center;
+      background: linear-gradient(135deg, #27a6cccc, #27a7e2cc);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(0,0,0,0.12);
+      padding: 26px 40px;
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+
+    .name {
+      font-size: 38px;
+      font-weight: 800;
+      color: #000;
+    }
+
+    .underline {
+      width: 200px;
+      height: 2px;
+      margin: 12px auto;
+      background: #c4c4c4;
+    }
+
+    .aspire {
+      font-size: 18px;
+      color: #333;
+      margin-top: 5px;
+    }
+
+    .contact-inline {
+      margin-top: 12px;
+      font-size: 16px;
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      color: #444;
+    }
+
+    .main {
+      display: grid;
+      grid-template-columns: var(--nav-width) 1fr;
+      gap: 28px;
+      max-width: 1650px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    nav.nav {
+      background: linear-gradient(180deg, #27a6cccc, #27a7e2cc);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(0,0,0,0.12);
+      padding: 18px;
+      border-radius: 14px;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .nav .btn {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #e0f0ffcc, #fdf6ecc);
+      border-radius: 12px;
+      color: #000;
+      font-size: 16px;
+      font-weight: 600;
+      border: 1px solid rgba(0,0,0,0.28);
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .nav .btn:hover {
+      background: linear-gradient(135deg, #79b8ff, #fdf6ec);
+      transform: translateY(-3px);
+    }
+
+    .nav .btn.active {
+      background: linear-gradient(135deg, #4a90e2, #fdf6ec);
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .ico {
+      width: 22px;
+      height: 22px;
+      background: rgba(255,255,255,0.4);
+      border-radius: 4px;
+    }
+
+    .content-area { height: 120%; overflow: hidden; }
+
+    .card {
+      background: linear-gradient(135deg, #44a4e4, #1d698bcc);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(0,0,0,0.12);
+      height: 100%;
+      width: 100%;
+      padding: 26px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .section {
+      position: absolute;
+      inset: 0;
+      padding: 20px;
+      overflow-y: auto;
+      opacity: 0;
+      transform: translateX(20px);
+      transition: 0.35s ease;
+    }
+
+    .section.show {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: #000;
+    }
+
+    p, li {
+      font-size: 18px;
+      line-height: 1.75;
+      color: #222;
+    }
+
+    .meta {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .skill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill {
+      padding: 10px 14px;
+      background: linear-gradient(135deg, #fdf6ecdd, #79b8ffcc);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(0,0,0,0.18);
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: 0.25s ease;
+    }
+
+    .skill:hover {
+      background: linear-gradient(135deg, #4a90e2, #fdf6ec);
+    }
+
+    .edu-item,
+    .proj-item,
+    .act-item {
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(0,0,0,0.15);
+    }
+
+    /* FOOTER */
+    footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(135deg, #27a6cccc, #27a7e2cc);
+      backdrop-filter: blur(12px);
+      text-align: center;
+      padding: 12px 0;
+      font-weight: 600;
+      color: #000;
+      border-top: 1px solid rgba(0,0,0,0.12);
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header>
+      <div class="header-box">
+        <div class="name">AKUMALLA RITHEESHA</div>
+        <span class="underline"></span>
+        <div class="aspire">Data Scientist | Software Developer</div>
+        <div class="contact-inline">
+          <div>Mobile: +91 8885303717</div>
+          <div>Email: ritheeshaa@gmail.com</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="main">
+      <nav class="nav">
+        <div class="btn active" data-target="about"><span class="ico"></span>About</div>
+        <div class="btn" data-target="education"><span class="ico"></span>Education</div>
+        <div class="btn" data-target="skills"><span class="ico"></span>Skills</div>
+        <div class="btn" data-target="projects"><span class="ico"></span>Projects</div>
+        <div class="btn" data-target="achievements"><span class="ico"></span>Achievements</div>
+        <div class="btn" data-target="activities"><span class="ico"></span>Activities</div>
+        <div class="btn" data-target="contact"><span class="ico"></span>Contact</div>
+      </nav>
+
+      <div class="content-area">
+        <div class="card">
+          <!-- ABOUT -->
+          <section id="about" class="section show">
+            <h2 class="section-title">About</h2>
+            <p class="meta">Career Objective</p>
+            <p>To secure a role as a Data Scientist or Software Developer where I can apply my skills in programming, data analysis, and problem-solving to deliver impactful solutions. I aim to contribute effectively to organizational success while continuously enhancing my expertise. In return, I seek professional growth, exposure to innovative projects, and fair compensation for my contributions.</p>
+            <h3 class="section-title" style="margin-top:20px;">Personal Details</h3>
+            <p><strong>DOB:</strong> 25-11-2006</p>
+            <p><strong>Gender:</strong> Female</p>
+            <p><strong>Nationality:</strong> Indian</p>
+            <p><strong>Languages:</strong> Telugu, Hindi, English</p>
+            <p><strong>Hobbies:</strong> Reading, Writing, Singing</p>
+          </section>
+
+          <!-- EDUCATION -->
+          <section id="education" class="section">
+            <h2 class="section-title">Education</h2>
+            <div class="edu-item">
+              <div class="meta">B.E — Computer Science Engineering</div>
+              <p>CMR Institute of Technology, Bengaluru<br>CGPA: 7.74 (Pursuing)</p>
+            </div>
+            <div class="edu-item">
+              <div class="meta">12th Grade</div>
+              <p>Narayana Junior College, Telangana<br>96.6%, 2023</p>
+            </div>
+            <div class="edu-item">
+              <div class="meta">10th Grade</div>
+              <p>Narayana English Medium School, Andhra Pradesh<br>99.5%, 2021</p>
+            </div>
+          </section>
+
+          <!-- SKILLS -->
+          <section id="skills" class="section">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skill-grid">
+              <div class="skill">Python</div>
+              <div class="skill">C</div>
+              <div class="skill">Java</div>
+              <div class="skill">HTML</div>
+              <div class="skill">Node.js</div>
+              <div class="skill">MySQL</div>
+              <div class="skill">MongoDB</div>
+              <div class="skill">Excel</div>
+              <div class="skill">Windows</div>
+              <div class="skill">Linux</div>
+            </div>
+            <h2 class="section-title" style="margin-top:28px;">Non-Technical Skills</h2>
+            <div class="skill-grid">
+              <div class="skill">Leadership</div>
+              <div class="skill">Public Speaking</div>
+              <div class="skill">Event Planning</div>
+              <div class="skill">Team Coordination</div>
+              <div class="skill">Creative Writing</div>
+            </div>
+          </section>
+
+          <!-- PROJECTS -->
+          <section id="projects" class="section">
+            <h2 class="section-title">Projects</h2>
+            <div class="proj-item">
+              <div class="meta">IoT Based Smart Parking System</div>
+              <p>A real-time IoT-enabled parking system using sensors and LED indicators to guide drivers toward empty slots.</p>
+              <p>Implemented automated slot detection to optimize parking space utilization and improve traffic flow.</p>
+              <p>Integrated color-coded LED indicators (red, green, yellow) to visually guide drivers to available slots.</p>
+              <p>Utilized Arduino microcontrollers and IoT sensors for system control and environment interaction.</p>
+            </div>
+          </section>
+
+          <!-- ACHIEVEMENTS -->
+          <section id="achievements" class="section">
+            <h2 class="section-title">Achievements</h2>
+            <ul>
+              <li>AI Skills Passport</li>
+              <li>Python Bootcamp</li>
+              <li>Microcontrollers & C Programming</li>
+              <li>Generative AI Workshop</li>
+              <li>Agnirva AI Internship</li>
+              <li>ISTE National Selection</li>
+            </ul>
+          </section>
+
+          <!-- ACTIVITIES -->
+          <section id="activities" class="section">
+            <h2 class="section-title">Activities</h2>
+            <div class="act-item">
+              <div class="meta">Science Exhibition</div>
+              <p>Presented IoT project at Christ University, Bengaluru.</p>
+            </div>
+            <div class="act-item">
+              <div class="meta">CCA Club</div>
+              <p>Organized technical workshops & coding activities.</p>
+            </div>
+            <div class="act-item">
+              <div class="meta">Minerva Club</div>
+              <p>Organized cultural & creative college events.</p>
+            </div>
+            <div class="act-item">
+              <div class="meta">NSS</div>
+              <p>Conducted awareness sessions on Water Conservation & Organic Farming.</p>
+            </div>
+          </section>
+
+          <!-- CONTACT -->
+          <section id="contact" class="section">
+            <h2 class="section-title">Contact</h2>
+            <p><strong>Address:</strong> Girl’s Hostel, CMRIT Bengaluru</p>
+            <p><strong>Mobile:</strong> +91 8885303717</p>
+            <p><strong>Email:</strong> ritheeshaa@gmail.com</p>
+            <p><strong>LinkedIn:</strong> linkedin.com/in/ritheesha-akumalla-4b8a1b302</p>
+            <p><strong>Github:</strong> github.com/ritheeshaa-pixel</p>
+            <p><strong>LeetCode:</strong> leetcode.com/u/AkumallaRitheesha</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    AKUMALLA RITHEESHA — Computer Science Engineering
+  </footer>
+
+  <script>
+    (function(){
+      const buttons = document.querySelectorAll('.nav .btn');
+      const sections = document.querySelectorAll('.section');
+
+      function showSection(id) {
+        sections.forEach(sec => sec.classList.toggle('show', sec.id === id));
+        buttons.forEach(btn => btn.classList.toggle('active', btn.dataset.target === id));
+      }
+
+      buttons.forEach(btn => btn.addEventListener('click', () => showSection(btn.dataset.target)));
+
+      showSection('about');
+    })();
+  </script>
+</body>
+</html>
